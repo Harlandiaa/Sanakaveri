@@ -376,6 +376,22 @@
           'a special compounding stem: <i>ihminen → ihmis-oikeus</i>, <i>suuri → suur-kaupunki</i>'])
         + ex([['rautatieasemalla', 'rautatie + asema, in the adessive: at the railway station']]),
     },
+    spoken: {
+      title: 'Spoken Finnish', fi: 'puhekieli', url: U + 'spoken-language/typical-features-of-finnish-spoken-language-puhekieli',
+      html: '<p>Everyday Finnish is spoken (and texted) quite differently from the written standard, <i>yleiskieli</i>. '
+        + 'Sanakaveri recognises the common spoken forms and shows the standard word they stand for.</p>'
+        + '<h4>Typical changes</h4><ul>'
+        + '<li>short pronouns: <i>mä, sä, mun, mulla, sulle, tää, toi, noi</i> = <i>minä, sinä, minun, minulla, sinulle, tämä, tuo, nuo</i></li>'
+        + '<li>verb forms: <i>oon, tuun, meen, nään</i> = <i>olen, tulen, menen, näen</i>; <i>me mennään</i> for <i>me menemme</i></li>'
+        + '<li>long vowel for two vowels: <i>isoo, kauheen, hyvii</i> = <i>isoa, kauhean, hyviä</i></li>'
+        + '<li><i>-nen</i> for <i>-inen</i>: <i>punanen, suomalasta</i> = <i>punainen, suomalaista</i></li>'
+        + '<li>dropped endings: <i>talos, kaupast, autol, kavereit, mennää, ollu</i> = <i>talossa, kaupasta, autolla, kavereita, mennään, ollut</i></li>'
+        + '<li>missing <i>d</i>: <i>meijän, tiiän, tehä</i> = <i>meidän, tiedän, tehdä</i>; <i>tt</i> for <i>ts</i>: <i>kattoo, mettä</i></li>'
+        + '<li>short clitics: <i>onks, tuuksä, mullaki</i> = <i>onko, tuletko sinä, minullakin</i></li>'
+        + '<li>numbers: <i>yks, kaks, viis, kuus, seittemän, kakskyt</i></li></ul>'
+        + ex([['Mä nään sut huomenna.', 'Minä näen sinut huomenna. (I’ll see you tomorrow.)'], ['Onks sulla rahaa?', 'Onko sinulla rahaa?'], ['Tiiäks sä missä se asuu?', 'Tiedätkö sinä, missä hän asuu?']])
+        + `<p class="fp-more">Pronouns: <span class="fp-link" data-act="open-url" data-url="${G}ma-maa-mie-pronouns-in-spoken-language/">mä, mää, mie</span></p>`,
+    },
   };
 
   // ------------------------------------------------------------------ matching
@@ -411,6 +427,7 @@
     ['indicative', 'indicative'], ['conditional', 'conditional'], ['imperative', 'imperative'], ['potential', 'potential'],
     ['passive', 'passive'], ['impersonal', 'passive'], ['connegative', 'negative'], ['negative', 'negative'],
     ['comparative', 'comparative'], ['superlative', 'superlative'], ['compounding form', 'compound'],
+    ['spoken Finnish', 'spoken'], ['colloquial', 'spoken'],
   ];
   const RE = new RegExp(PHRASES.map(([p]) => `(?<![\\p{L}-])(${p})(?![\\p{L}])`).join('|'), 'giu');
 

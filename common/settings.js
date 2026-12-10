@@ -15,6 +15,7 @@
     showExamples: true,
     showEtymology: false,
     autoPlayAudio: false,
+    spoken: true, // recognise spoken Finnish (puhekieli): mä, mulla, punanen, kaupast, nään ...
     tapLookup: true, // touch screens: tap a word to look it up
     googleDocs: true, // ask Google Docs to expose its canvas text so it can be scanned
     anki: {

@@ -234,17 +234,22 @@ async function lookup(rawText, following = [], opts = {}) {
   const candidates = FiDeinflect.deinflect(text);
 
   // Inflected-form index (from Wiktionary inflection tables), incl. after stripping clitics / possessives
-  const formHits = [];
-  if (hasForms) {
-    const affixed = FiDeinflect.stripAffixes(text);
-    // yöpaitani -> yöpaita (+ possessive): the stripped base is itself a headword
-    for (const [base, pre] of affixed) if (base !== text && pre.length && Dict.hasStrong(base)) formHits.push([base, pre, pre.length]);
-    const forms = await Dict.getForms([...affixed.keys()]);
-    for (const [base, rows] of forms) {
-      const pre = affixed.get(base) || [];
-      for (const r of rows) if (has(r.l)) formHits.push([r.l, [...pre, r.t].filter(Boolean), pre.length]);
+  const formHitsFor = async (words) => {
+    const out = new Map(words.map((w) => [w, []]));
+    if (!hasForms) return out;
+    const affixedOf = new Map(words.map((w) => [w, FiDeinflect.stripAffixes(w)]));
+    const forms = await Dict.getForms([...new Set([...affixedOf.values()].flatMap((a) => [...a.keys()]))]);
+    for (const [w, affixed] of affixedOf) {
+      const hits = out.get(w);
+      // yöpaitani -> yöpaita (+ possessive): the stripped base is itself a headword
+      for (const [base, pre] of affixed) if (base !== w && pre.length && Dict.hasStrong(base)) hits.push([base, pre, pre.length]);
+      for (const [base, pre] of affixed) {
+        for (const r of forms.get(base) || []) if (has(r.l)) hits.push([r.l, [...pre, r.t].filter(Boolean), pre.length]);
+      }
     }
-  }
+    return out;
+  };
+  const formHits = (await formHitsFor([text])).get(text);
 
   // 1. Multi-word expressions (longest first): "pitää kiinni", "olla mieltä"
   const fol = following.map(normalize).filter(Boolean).slice(0, 2);
@@ -266,6 +271,41 @@ async function lookup(rawText, following = [], opts = {}) {
 
   // 3. Inflected-form index hits
   for (const [l, rs, nAffix] of formHits) addGroup(l, rs, 'form', 1 + nAffix * 0.5);
+
+  // 3b. Spoken Finnish: punasta -> punaista, kaupast -> kaupasta, mul -> minulla, nään -> näen
+  if (settings.spoken !== false && typeof FiColloquial !== 'undefined' && !opts.exact) {
+    const exact = has(text);
+    const found = groups.size > 0;
+    // the sound rules only apply to short words: long ones are more likely compounds
+    // when the word already has a standard reading, only the distinctive spoken
+    // patterns are tried (punanen, kauheen, meijän), not e.g. a dropped -n
+    const vars = FiColloquial.variants(text).filter((v) => v.listed || (text.length <= 13 && (!found || (!v.weak && v.depth === 1))));
+    const plain = vars.filter((v) => !v.form.includes(' '));
+    const hitsOf = await formHitsFor(plain.map((v) => v.form));
+    let added = 0;
+    for (const v of vars) {
+      if (!v.listed && found && added >= 1) break;
+      // several standard readings (nään = näen / nähdään): the first one is the usual one
+      const base = v.listed ? (exact ? 0.6 : 0.4) + (vars.indexOf(v) > 0 ? 0.7 : 0) : (exact ? 2.6 : found ? 2.2 : 1.1) + (v.depth - 1) * 0.4 + (v.weak ? 0.1 : 0);
+      const tag = `spoken Finnish for ${v.form}`;
+      // a variant that is a headword itself is taken as it is ("minä" is not read as an essive of "me")
+      // the form index is noisy for pronouns ("minua" is also listed under "me"):
+      // keep the lemmas that look most like the standard form
+      const pre = (l) => { let i = 0; while (i < l.length && l[i] === v.form[i]) i++; return i; };
+      let fh = (v.listed && has(v.form) ? [] : hitsOf.get(v.form) || []).slice().sort((a, b) => a[2] - b[2]);
+      if (v.listed && fh.length) {
+        fh = fh.slice().sort((a, b) => pre(b[0]) - pre(a[0]));
+        fh = fh.filter((h) => pre(h[0]) === pre(fh[0][0]));
+      }
+      const hits = [...(has(v.form) ? [[v.form, [], 0]] : []), ...fh];
+      for (const [l, rs, nAffix] of hits.slice(0, 2)) {
+        if (l === text || groups.has(l)) continue;
+        addGroup(l, [...rs, tag], 'spoken', base + nAffix * 0.5 + rs.length * 0.05);
+        added++;
+      }
+      if (added >= 4) break;
+    }
+  }
 
   // 4. Rule-based deinflection (fallback)
   const confident = groups.size > 0;
@@ -315,7 +355,8 @@ async function lookup(rawText, following = [], opts = {}) {
   list = list.slice(0, opts.maxResults || settings.maxResults || 5);
   for (const g of list) {
     g.word = g.entries[0].word;
-    g.reasons = g.reasons.slice().reverse(); // display innermost first: talo-ssa-ni-kin
+    g.reasons = g.reasons.slice().reverse() // display innermost first: talo-ssa-ni-kin
+      .map((x) => String(x).replace(/\berror[ -]unrecognized[ -]form\b\s*\/?\s*/g, '').trim()).filter(Boolean);
   }
   result.groups = list;
 

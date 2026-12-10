@@ -10,6 +10,7 @@ A Yomitan-style popup dictionary built specifically for Finnish:
   For words that *are* in the dictionary, compound parts from the Wiktionary etymology are shown too.
 - **Clickable grammar.** Every grammar term in the popup (cases, plural, possessive suffixes, clitics, tenses, moods, the passive, infinitives, participles, comparison) opens a side panel explaining what the form is, how it's formed and what it's used for, with examples. A link goes to the full lesson on [uusikielemme.fi](https://uusikielemme.fi/finnish-grammar).
 - **Suffixes explained.** Derived words show what they're formed from, e.g. *liikkumattomuus* = liikkumaton + **-uus**. Click the suffix to see Wiktionary's explanation, with a link to uusikielemme.fi's page on that ending where one exists.
+- **Spoken Finnish (puhekieli).** Casual spoken and texted forms are looked up under their standard word: *mä nään sut* → **minä**, **nähdä** (*näen*), **sinä**; *onks sulla* → **olla**, **sinä**; *punanen*, *kaupast*, *meijän*, *tiiäks*, *mennää*, *kakskyt*. The popup says « spoken Finnish for *kaupasta* », and clicking that opens a short overview of how puhekieli differs from written Finnish. It can be turned off in the settings.
 - **Multi-word expressions**, such as *pidän kiinni* → **pitää kiinni**.
 - **Anki integration** through AnkiConnect: a ＋ button on every result (compounds included), a ✓ for words already in your deck (click it to open them in Anki's browser), configurable field templates, the sentence from the page, cloze fields and Wiktionary audio.
 - **Search page** (Alt+Shift+D) with a reading area where you can paste text and hover it.
@@ -96,7 +97,7 @@ common/compat.js       Firefox/Chrome API compatibility
 offscreen/             Chrome only: plays pronunciation audio
 store/                 store listing texts, reviewer notes, screenshots
 LICENSE, PRIVACY.md    MIT (code) + CC BY-SA 4.0 (dictionary data); privacy policy
-background/            dictionary loading, deinflector, compound splitter, AnkiConnect, message router
+background/            dictionary loading, deinflector, spoken-Finnish rules, compound splitter, AnkiConnect, message router
 content/               page scanner + popup renderer (closed shadow DOM, so page CSS can't interfere)
 options/               settings page + streaming importer
 search/  popup/        search page, toolbar popup

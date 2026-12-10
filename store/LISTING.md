@@ -31,6 +31,7 @@ stores reject an upload whose version number they've already seen.
 > • the dictionary form, even for heavily inflected words: talossani → talo, « inessive singular · 1st person possessive »
 > • meanings, pronunciation (IPA and audio) and example sentences from Wiktionary
 > • a breakdown of long compound words that no dictionary lists: talvipyöräilijöille → talvi (winter) + pyöräilijä (cyclist)
+> • spoken Finnish too: mä nään sut, onks sulla, kaupast and punanen are looked up as näen, onko, kaupasta and punainen
 > • multi-word expressions such as pitää kiinni
 >
 > Learn the grammar as you read
@@ -111,6 +112,12 @@ stores reject an upload whose version number they've already seen.
 ### Notes for the Chrome review
 Chrome gives extensions that run on all sites an "in-depth review", so the first review can take a week or more.
 If they ask, the same explanations as in the Firefox reviewer notes apply.
+
+---
+
+## Release notes for 1.5.0
+
+> Spoken Finnish (puhekieli) is now recognised. Casual forms are looked up under their standard word, for example mä, mulla, oon, nään, onks, punanen, kaupast, meijän, tiiäks, mennää and kakskyt. The popup marks these « spoken Finnish for … », and clicking that opens a short overview of how spoken Finnish differs from written Finnish. You can turn this off in the settings (Scanning → Recognise spoken Finnish).
 
 ---
 
