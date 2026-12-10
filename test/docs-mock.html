@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Test-only imitation of Google Docs' annotated-canvas DOM: text painted on a canvas, with an
+     invisible SVG overlay of <rect aria-label> runs grouped per paragraph. Served at a
+     docs.google.com URL by the Playwright test so content.js treats it as Docs. -->
+<html><head><meta charset="utf-8"><title>Mock Docs</title>
+<style>
+  body { margin: 0; font-family: Arial; }
+  .kix-page { position: relative; margin: 40px; width: 600px; height: 400px; }
+  canvas { position: absolute; left: 0; top: 0; }
+  .kix-canvas-tile-content { position: absolute; left: 0; top: 0; pointer-events: none; }
+  /* Docs keeps the rects transparent */
+  rect { fill: transparent; }
+</style></head>
+<body>
+<div class="kix-page">
+  <canvas id="c" width="600" height="400"></canvas>
+  <div class="kix-canvas-tile-content"><svg id="s" width="600" height="400" viewBox="0 0 450 300"></svg></div>
+</div>
+<script>
+  // svg user units are 0.75 of a CSS pixel (viewBox), like Docs at a non-100% zoom
+  const K = 600 / 450;
+  const ctx = document.getElementById('c').getContext('2d');
+  const svg = document.getElementById('s');
+  const NS = 'http://www.w3.org/2000/svg';
+  // paragraphs -> lines -> runs [text, font]
+  const paras = [
+    [[['Asun ', '400 13.5px Arial'], ['talossani', '700 13.5px Arial'], [' yksin. Rautatieasemalla oli', '400 13.5px Arial']],
+     [['paljon ihmisiä ja liikku­', '400 13.5px Arial']],
+     [['mattomuudesta puhuttiin.', '400 13.5px Arial']]],
+    [[['Pidän kiinni kirjastohyllyistä.', 'italic 400 15px Arial']]],
+  ];
+  let y = 20;
+  for (const p of paras) {
+    const g = document.createElementNS(NS, 'g'); svg.appendChild(g);
+    for (const line of p) {
+      let x = 10;
+      for (const [text, font] of line) {
+        ctx.font = font.replace(/([\d.]+)px/, (m, n) => (n * K) + 'px');
+        const w = ctx.measureText(text).width / K;
+        ctx.fillText(text, x * K, (y + 12) * K);
+        const r = document.createElementNS(NS, 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', 16);
+        r.setAttribute('transform', 'matrix(1,0,0,1,0,' + y + ')');
+        r.setAttribute('y', 0);
+        r.setAttribute('aria-label', text);
+        r.setAttribute('data-font-css', font);
+        g.appendChild(r);
+        x += w;
+      }
+      y += 22;
+    }
+    y += 10;
+  }
+</script>
+</body></html>

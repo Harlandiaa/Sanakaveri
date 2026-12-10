@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanakaveri – Settings</title>
+<link rel="icon" href="../icons/icon.svg">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+<main>
+  <h1><img src="../icons/icon.svg" alt=""> Sanakaveri settings</h1>
+  <nav class="toc"><a href="#guide">How to use</a> · <a href="#dictionary">Dictionary</a> · <a href="#scanning">Scanning</a> ·
+    <a href="#popup">Popup</a> · <a href="#anki">Anki</a> · <a href="#about">About</a></nav>
+
+  <section id="guide">
+    <h2>How to use Sanakaveri</h2>
+    <ol class="steps">
+      <li><b>Hold <kbd id="guideKey">Shift</kbd> and move the mouse over a Finnish word</b> on any web page. A popup shows its dictionary form, meanings, pronunciation and grammar.
+        You can change the key, or turn on lookup without a key, under <a href="#scanning">Scanning</a>.</li>
+      <li><b>Close the popup</b> with <kbd>Esc</kbd> or by clicking anywhere else on the page.</li>
+    </ol>
+    <p class="phone"><b>On a phone or tablet</b> (Firefox for Android): just <b>tap a word</b>. Tap anywhere else to close the popup.
+      Tapping links and buttons works as usual. Grammar explanations open on top of the popup; ✕ takes you back.</p>
+    <h3>Reading the popup</h3>
+    <dl class="guide">
+      <dt>« inessive singular · … »</dt>
+      <dd>How the word on the page was inflected. Every grammar term in <span class="demo-gram">dotted underline</span> can be clicked: a panel opens beside the popup explaining what the form means, how it’s built and when to use it, with a link to the full lesson on uusikielemme.fi.</dd>
+      <dt>Blue words</dt>
+      <dd>Click to look them up: compound parts, “form of …” links and so on. Use <b>←</b> in the popup to go back.</dd>
+      <dt>Formed from: kaunis + <i>-uus</i></dt>
+      <dd>The word was built from another word with a suffix (or prefix). Click the suffix to see what it does.</dd>
+      <dt>Not in dictionary — compound analysis</dt>
+      <dd>Long compound words that Wiktionary doesn’t list are split into parts, each with its meaning (<i>kirjastohyllyistä → kirjasto + hylly</i>). The best split comes first; less likely ones are marked <span class="demo-tag">alternative</span>.</dd>
+      <dt><span class="demo-tag">guessed</span></dt>
+      <dd>This match came from Sanakaveri’s own rules for Finnish endings, not from Wiktionary’s inflection tables. It’s usually right, but double-check it.</dd>
+      <dt><span class="demo-tag">expression</span></dt>
+      <dd>A multi-word expression, e.g. <i>pidän kiinni → pitää kiinni</i>.</dd>
+      <dt>🔊 ＋ ✓</dt>
+      <dd>🔊 plays Wiktionary’s pronunciation (when there is one). ＋ adds the word to Anki; ✓ means it’s already in your deck, and clicking ✓ opens it in Anki. See <a href="#anki">Anki</a>.</dd>
+      <dt>⌕ ⚙</dt>
+      <dd>⌕ opens the word on the search page; ⚙ opens these settings.</dd>
+    </dl>
+    <h3>More ways to use it</h3>
+    <ul>
+      <li><b>Toolbar button:</b> click Sanakaveri’s icon in the browser toolbar to turn lookups on or off, type a word to look up, or open these settings. If you don’t see the icon, click the puzzle-piece button and pin Sanakaveri.</li>
+      <li><b>Search page</b> (<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>): type any word, or paste a whole text into its reading area and hover over it like a web page.</li>
+      <li><b>On Android</b>, Sanakaveri is in Firefox’s ⋮ menu → <i>Extensions</i> → Sanakaveri, which opens the same panel as the toolbar button.</li>
+      <li><b>Turn lookups on/off:</b> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. To change these shortcuts: <span class="only-firefox">open <code>about:addons</code>, click the ⚙ gear, then <i>Manage Extension Shortcuts</i>.</span><span class="only-chrome">open <code>chrome://extensions/shortcuts</code>.</span></li>
+      <li><b>Google Docs</b> works too (reload the document once after installing). Text boxes, web apps and pages inside frames work as usual.
+        Hold the key <i>while moving</i> the mouse in Docs, since Docs keeps the keyboard focus to itself.</li>
+      <li>Lookups don’t work on the browser’s own pages (settings pages, the add-ons store, the PDF viewer), because browsers don’t let extensions run there.</li>
+    </ul>
+  </section>
+
+  <section id="dictionary">
+    <h2>Dictionary</h2>
+    <p id="dictStatus" class="status">Checking…</p>
+    <p class="hint">A Finnish dictionary from English Wiktionary is built in, so there is nothing to set up.
+      <br><b>Optional:</b> to use a different or newer dump instead, import a file in <b>wiktextract</b> format, such as
+      <code>kaikki.org-dictionary-Finnish.jsonl</code> from
+      <a href="https://kaikki.org/dictionary/Finnish/" target="_blank" rel="noopener">kaikki.org/dictionary/Finnish</a>
+      or the Finnish-Wiktionary extract (Finnish glosses). JSON Lines and JSON arrays both work.</p>
+    <div class="row">
+      <input type="file" id="file" accept=".json,.jsonl,application/json">
+    </div>
+    <label class="check"><input type="checkbox" id="indexForms" checked> Index inflected forms from the inflection tables
+      <span class="hint">(recommended: exact analysis of forms like <i>kädessä → käsi</i>; slower import, larger database)</span></label>
+    <div class="row">
+      <button id="importBtn" class="primary" disabled>Import</button>
+      <button id="deleteBtn" class="danger" hidden>Remove imported dictionary (use built-in)</button>
+    </div>
+    <div id="progressWrap" hidden>
+      <progress id="progress" max="1" value="0"></progress>
+      <div id="progressText" class="hint"></div>
+    </div>
+    <p class="hint">Keep this tab open while importing. A full kaikki.org file can take a long time.</p>
+  </section>
+
+  <section id="scanning">
+    <h2>Scanning</h2>
+    <label class="check"><input type="checkbox" data-k="enabled"> Enabled</label>
+    <label>Scan key
+      <select data-k="modifier">
+        <option value="shift">Shift</option>
+        <option value="alt">Alt</option>
+        <option value="ctrl">Ctrl / ⌘</option>
+        <option value="none">None — scan on hover</option>
+      </select></label>
+    <label>Hover delay (ms, for “None”) <input type="number" data-k="hoverDelay" min="0" max="2000" step="50"></label>
+    <label class="check"><input type="checkbox" data-k="selectText"> Highlight the scanned word</label>
+    <label>Maximum results <input type="number" data-k="maxResults" min="1" max="20"></label>
+    <label>Compound analysis
+      <select data-k="compoundMode">
+        <option value="auto">When the word is not in the dictionary (or only guessed)</option>
+        <option value="always">Always</option>
+        <option value="never">Never</option>
+      </select></label>
+    <label class="check"><input type="checkbox" data-k="tapLookup"> Tap a word to look it up (phones, tablets and touchscreens)
+      <span class="hint">Taps on links, buttons and text fields work as normal. Scrolling and long presses (to select text) aren’t affected.</span></label>
+    <label class="check"><input type="checkbox" data-k="googleDocs"> Work in Google Docs
+      <span class="hint">Google Docs draws its text as a picture, which extensions can’t read. With this on, Sanakaveri asks Docs to also
+        include the text invisibly so words can be looked up. Reload any open Docs tabs after changing this.</span></label>
+  </section>
+
+  <section id="popup">
+    <h2>Popup</h2>
+    <label>Theme
+      <select data-k="theme"><option value="auto">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label>Font size (px) <input type="number" data-k="fontSize" min="10" max="28"></label>
+    <label>Width (px) <input type="number" data-k="popupWidth" min="250" max="900" step="10"></label>
+    <label>Max height (px) <input type="number" data-k="popupHeight" min="150" max="900" step="10"></label>
+    <label class="check"><input type="checkbox" data-k="showExamples"> Show example sentences</label>
+    <label class="check"><input type="checkbox" data-k="showEtymology"> Show etymology</label>
+    <label class="check"><input type="checkbox" data-k="autoPlayAudio"> Auto-play pronunciation</label>
+  </section>
+
+  <section id="anki">
+    <h2>Anki</h2>
+    <p>Add words to Anki with one click, along with their meaning, the sentence you found them in, the pronunciation and more.</p>
+    <h3>Setup</h3>
+    <ol class="steps">
+      <li>In Anki, install the <b>AnkiConnect</b> add-on: <i>Tools → Add-ons → Get Add-ons…</i>, enter code <code>2055492159</code>, then restart Anki.
+        (<a href="https://ankiweb.net/shared/info/2055492159" target="_blank" rel="noopener">add-on page</a>)</li>
+      <li>Keep Anki open, tick <b>Enable Anki integration</b> below, and click <b>Connect to Anki</b>.</li>
+      <li>The first time, Anki asks whether to allow access — click <b>Yes</b>.</li>
+      <li>Choose the <b>deck</b> and <b>note type</b>, then check what goes into each field (Sanakaveri fills in a guess based on the field names). That’s it: a ＋ button now appears on every result.</li>
+    </ol>
+    <p class="hint"><b>On Android:</b> install <b>AnkiDroid</b> and the free <b>AnkiConnect Android</b> app, which provides the same connection
+      on your phone. Open AnkiConnect Android once and start its service, then follow steps 2–4 above. (The address stays <code>http://127.0.0.1:8765</code>.)</p>
+    <label class="check"><input type="checkbox" data-k="anki.enabled"> Enable Anki integration</label>
+    <div class="row"><button id="ankiConnect" class="primary">Connect to Anki</button> <span id="ankiStatus" class="status"></span></div>
+    <label>Deck <select id="deck" data-k="anki.deck"></select></label>
+    <label>Note type <select id="model" data-k="anki.model"></select></label>
+
+    <h3>Card fields</h3>
+    <p class="hint">Each field can contain any text plus <b>markers</b> in curly braces, which are replaced with information about the word.
+      You can combine several markers and your own text, e.g. <code>{glossary}&lt;br&gt;{compound}</code>. HTML is allowed.
+      Leave a field empty to skip it. Click into a field, then click a marker in the table below to insert it.</p>
+    <table id="fields"><thead><tr><th>Field</th><th>Content</th></tr></thead><tbody></tbody></table>
+    <p id="fieldsEmpty" class="hint">Connect to Anki and choose a note type to see its fields here.</p>
+    <datalist id="markers"></datalist>
+
+    <h3>Markers</h3>
+    <p class="hint">Examples show what you’d get for <i>talossani</i> found in the sentence <i>“Asun talossani yksin.”</i></p>
+    <table id="markerTable" class="markers"><thead><tr><th>Marker</th><th>Inserts</th><th>Example</th></tr></thead><tbody></tbody></table>
+    <details class="recipe" open>
+      <summary>Recipe: cloze (fill-in-the-blank) cards</summary>
+      <p>Choose Anki’s <b>Cloze</b> note type, then put this in its <i>Text</i> field:</p>
+      <p><code id="clozeRecipe">{cloze-prefix}{{c1::{cloze-body}}}{cloze-suffix}</code> <button id="copyCloze" type="button">Copy</button></p>
+      <p>and <code>{expression} — {glossary-brief}</code> in its <i>Back Extra</i> field. The card shows “Asun <b>[…]</b> yksin.” and asks you to fill in <i>talossani</i>.</p>
+    </details>
+
+    <h3>Options</h3>
+    <label>Tags added to every card (space separated) <input type="text" data-k="anki.tags"></label>
+    <label class="check"><input type="checkbox" data-k="anki.checkDuplicates"> Show ✓ for words already in Anki</label>
+    <label>…looking for them in
+      <select data-k="anki.duplicateScope"><option value="deck">the chosen deck only</option><option value="collection">all decks</option></select></label>
+    <label class="check"><input type="checkbox" data-k="anki.allowDuplicates"> Allow adding the same word twice</label>
+    <p class="hint">Anki decides what counts as a duplicate by the note’s <b>first field</b>, so it’s best to put <code>{expression}</code> there.</p>
+    <details>
+      <summary>Advanced connection settings</summary>
+      <label>AnkiConnect address <input type="text" data-k="anki.server"></label>
+      <label>API key (only if you set one in AnkiConnect’s config) <input type="password" data-k="anki.key" autocomplete="off"></label>
+    </details>
+
+    <h3>Troubleshooting</h3>
+    <dl class="guide">
+      <dt>“Could not reach AnkiConnect”</dt><dd>Anki must be open while you add cards, with AnkiConnect installed (and Anki restarted after installing it).</dd>
+      <dt>“Anki denied access”</dt><dd>You clicked <i>No</i> in Anki’s prompt. In Anki, open <i>Tools → Add-ons → AnkiConnect → Config</i> and remove this extension’s address from <code>webCorsOriginList</code>, or reset the config, then click <b>Connect to Anki</b> again.</dd>
+      <dt>The ＋ button shows an error</dt><dd>Hover over it to read the message. Usually the deck or note type was renamed or deleted in Anki: choose them again here.</dd>
+      <dt>No sound on the card</dt><dd>Wiktionary only has recordings for some words; for others the audio field stays empty.</dd>
+    </dl>
+  </section>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>Sanakaveri <span id="version"></span> — a Finnish popup dictionary.</p>
+    <ul>
+      <li><b>Dictionary:</b> the Finnish entries of English Wiktionary, by Wiktionary contributors, licensed
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, extracted by
+        <a href="https://kaikki.org/dictionary/Finnish/" target="_blank" rel="noopener">kaikki.org</a> (wiktextract).</li>
+      <li><b>Grammar explanations</b> are written for Sanakaveri; the full lessons they link to belong to
+        <a href="https://uusikielemme.fi/finnish-grammar" target="_blank" rel="noopener">Uusi kielemme</a>.</li>
+      <li><b>Privacy:</b> lookups happen entirely inside your browser; nothing you read is sent anywhere. The only connections Sanakaveri makes are to
+        Anki on your own computer (if you enable it), and to Wikimedia when you play a pronunciation or add one to a card.</li>
+    </ul>
+  </section>
+  <p id="saved" class="saved" hidden>Saved</p>
+</main>
+<script src="../common/compat.js"></script>
+<script src="../common/settings.js"></script>
+<script src="../background/db.js"></script>
+<script src="../background/anki.js"></script>
+<script src="importer.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

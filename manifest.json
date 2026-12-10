@@ -1,0 +1,89 @@
+{
+  "manifest_version": 2,
+  "name": "Sanakaveri – Finnish Popup Dictionary",
+  "short_name": "Sanakaveri",
+  "version": "1.4.1",
+  "description": "Hover Finnish words to see Wiktionary definitions, inflection analysis and compound-word breakdowns, and add them to Anki.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "sanakaveri@local.extension",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "*://docs.google.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "common/compat.js",
+      "common/settings.js",
+      "common/shard.js",
+      "background/db.js",
+      "background/deinflect.js",
+      "background/compound.js",
+      "background/anki.js",
+      "background/background.js"
+    ],
+    "persistent": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "common/compat.js",
+        "common/settings.js",
+        "common/grammar.js",
+        "content/render.js",
+        "content/content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Sanakaveri",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-scanning": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Turn word scanning on/off"
+    },
+    "open-search": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Open the dictionary search page"
+    }
+  }
+}

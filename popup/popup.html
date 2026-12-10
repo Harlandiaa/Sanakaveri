@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 0; width: 260px; max-width: 100%; color: #1d1f24; }
+  @media (prefers-color-scheme: dark) { body { background: #1e2026; color: #e6e8ec; } }
+  header { display: flex; align-items: center; gap: 8px; padding: 12px 14px 6px; font-weight: 650; font-size: 15px; }
+  header img { width: 22px; }
+  .row { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; }
+  .status { padding: 0 14px 8px; font-size: 12px; opacity: .75; }
+  .buttons { display: flex; gap: 6px; padding: 8px 14px 14px; }
+  button { flex: 1; padding: 6px; border-radius: 6px; border: 1px solid #c8ccd4; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+  button:hover { border-color: #1f5fbf; }
+  input[type=search] { margin: 0 14px; width: calc(100% - 28px); padding: 6px 8px; border-radius: 6px; border: 1px solid #c8ccd4; font: inherit; box-sizing: border-box; background: transparent; color: inherit; }
+</style>
+</head>
+<body>
+  <header><img src="../icons/icon.svg" alt=""> Sanakaveri</header>
+  <label class="row">Scanning enabled <input type="checkbox" id="enabled"></label>
+  <div class="status" id="status">…</div>
+  <form id="f"><input type="search" id="q" placeholder="Look up a word…"></form>
+  <div class="buttons">
+    <button id="search">Search page</button>
+    <button id="options">Settings</button>
+  </div>
+  <script src="../common/compat.js"></script>
+  <script src="../common/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

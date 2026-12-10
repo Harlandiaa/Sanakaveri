@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanakaveri – Search</title>
+<link rel="icon" href="../icons/icon.svg">
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d1f24; }
+  @media (prefers-color-scheme: dark) { body { background: #16181d; color: #e6e8ec; } #reader, #results { background: #1e2026 !important; border-color: #3a3e48 !important; } }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 60px; }
+  /* wide screens: keep the column left of centre so the grammar side panel fits beside the results */
+  @media (min-width: 1200px) { main { max-width: 1160px; } main > * { max-width: 728px; } }
+  h1 { font-size: 20px; display: flex; align-items: center; gap: 10px; margin: 0 0 16px; }
+  h1 img { width: 28px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; font: inherit; font-size: 18px; padding: 8px 12px; border-radius: 8px; border: 1px solid #c8ccd4; background: transparent; color: inherit; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #1f5fbf; background: #1f5fbf; color: #fff; cursor: pointer; }
+  #results { margin-top: 16px; background: #fff; border-radius: 8px; }
+  #results:empty { display: none; }
+  h2 { font-size: 14px; margin: 28px 0 6px; opacity: .8; }
+  .hint { font-size: 13px; opacity: .7; margin: 0 0 8px; }
+  #reader { min-height: 120px; padding: 12px; border: 1px solid #c8ccd4; border-radius: 8px; background: #fff; line-height: 1.7; font-size: 17px; outline: none; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1><img src="../icons/icon.svg" alt=""> Sanakaveri search</h1>
+  <form id="f"><input id="q" type="search" autofocus placeholder="Type a Finnish word, e.g. rautatieasemalla"><button>Search</button></form>
+  <div id="results" data-page="1"></div>
+  <h2>Reading area</h2>
+  <p class="hint">Paste Finnish text here and hold your scan key over words, just like on a web page.</p>
+  <div id="reader" contenteditable="true" spellcheck="false">Junamatkan jälkeen istuimme rautatieasemalla ja juttelimme kirjastohyllyistä.</div>
+</main>
+<script src="../common/compat.js"></script>
+<script src="../common/settings.js"></script>
+<script src="../common/grammar.js"></script>
+<script src="../content/render.js"></script>
+<script src="../content/content.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
