@@ -1,0 +1,4 @@
+# build output (made by tools/package.js)
+dist/
+node_modules/
+*.jsonl
