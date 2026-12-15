@@ -25,6 +25,9 @@ function zip(cwd, out, items, exclude = []) {
   console.log(`${path.relative(ROOT, out)}  ${(fs.statSync(out).size / 1048576).toFixed(1)} MB`);
 }
 
+const CHROME_SUMMARY = 'Hover Finnish words for meanings, grammar, word frequency and compound breakdowns. Understands spoken Finnish. One-click Anki cards.';
+if (CHROME_SUMMARY.length > 132) throw new Error(`Chrome summary is ${CHROME_SUMMARY.length} characters; the limit is 132`);
+
 function chromeManifest() {
   const g = fx.content_scripts[0];
   return {
@@ -32,7 +35,8 @@ function chromeManifest() {
     name: fx.name,
     short_name: fx.short_name,
     version: V,
-    description: fx.description,
+    // Chrome shows this as the store summary (max 132 characters)
+    description: CHROME_SUMMARY,
     minimum_chrome_version: '116',
     icons: { 16: 'icons/icon-16.png', 32: 'icons/icon-32.png', 48: 'icons/icon-48.png', 128: 'icons/icon-128.png' },
     permissions: ['storage', 'unlimitedStorage', 'scripting', 'offscreen'],
