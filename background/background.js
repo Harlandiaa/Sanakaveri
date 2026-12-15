@@ -30,12 +30,32 @@ const Dict = {
   db: null,
   headwords: new Set(),
   weak: new Set(), // abbreviations, names, archaic/dialectal words: not used for guessing or compounds
+  freq: new Map(), // lemma -> { rank, count } from dict/freq.txt (Kotus Parole frequency list)
   stats: null,
   bundledMeta: null,
   shardCache: new Map(),
   ready: null,
 
+  async loadFreq() {
+    try {
+      const res = await fetch(browser.runtime.getURL('dict/freq.txt'));
+      if (!res.ok) return;
+      const m = new Map();
+      for (const line of (await res.text()).split('\n')) {
+        if (!line || line[0] === '#') continue;
+        const [lemma, rank, count] = line.split('\t');
+        if (lemma && !m.has(lemma)) m.set(lemma, { rank: +rank, count: +count || 0 });
+      }
+      this.freq = m;
+    } catch (_) { /* optional */ }
+  },
+  freqOf(word) {
+    const f = this.freq.get(String(word || '').toLowerCase());
+    return f ? f.rank : null;
+  },
+
   load() {
+    this.freqReady = this.freqReady || this.loadFreq();
     this.ready = (async () => {
       this.headwords = new Set();
       this.weak = new Set();
@@ -353,8 +373,10 @@ async function lookup(rawText, following = [], opts = {}) {
     .filter((g) => !(g.formOnly && g.entries.every(isFormOnly)))
     .sort((a, b) => a.priority - b.priority || a.reasons.length - b.reasons.length);
   list = list.slice(0, opts.maxResults || settings.maxResults || 5);
+  await Dict.freqReady;
   for (const g of list) {
     g.word = g.entries[0].word;
+    g.freq = Dict.freqOf(g.headword);
     g.reasons = g.reasons.slice().reverse() // display innermost first: talo-ssa-ni-kin
       .map((x) => String(x).replace(/\berror[ -]unrecognized[ -]form\b\s*\/?\s*/g, '').trim()).filter(Boolean);
   }
@@ -405,7 +427,9 @@ async function splitCompound(text, hasForms) {
       p.pos = es[0] ? es[0].pos : '';
       p.word = es[0] ? es[0].word : p.lemma;
       p.reasons = (p.reasons || []).slice().reverse();
+      p.freq = Dict.freqOf(p.lemma);
     }
+    s.freq = Dict.freqOf(s.lemma);
     s.known = Dict.has(s.lemma);
   }
   return splits;

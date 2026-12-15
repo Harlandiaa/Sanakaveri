@@ -31,6 +31,7 @@ stores reject an upload whose version number they've already seen.
 > • the dictionary form, even for heavily inflected words: talossani → talo, « inessive singular · 1st person possessive »
 > • meanings, pronunciation (IPA and audio) and example sentences from Wiktionary
 > • a breakdown of long compound words that no dictionary lists: talvipyöräilijöille → talvi (winter) + pyöräilijä (cyclist)
+> • how common each word is (frequency rank, counted by dictionary form)
 > • spoken Finnish too: mä nään sut, onks sulla, kaupast and punanen are looked up as näen, onko, kaupasta and punainen
 > • multi-word expressions such as pitää kiinni
 >
@@ -112,6 +113,12 @@ stores reject an upload whose version number they've already seen.
 ### Notes for the Chrome review
 Chrome gives extensions that run on all sites an "in-depth review", so the first review can take a week or more.
 If they ask, the same explanations as in the Firefox reviewer notes apply.
+
+---
+
+## Release notes for 1.6.0
+
+> Word frequency: a "frequency: 268" box next to each word shows how common it is (1 = most common). Every inflected form is counted towards its dictionary form, using the Kotus frequency list of the Parole corpus (17.6 million words). Also available as a {frequency} Anki field, and can be turned off in the settings.
 
 ---
 

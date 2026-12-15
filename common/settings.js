@@ -14,6 +14,7 @@
     selectText: true,
     showExamples: true,
     showEtymology: false,
+    showFrequency: true, // frequency rank box next to the headword
     autoPlayAudio: false,
     spoken: true, // recognise spoken Finnish (puhekieli): mä, mulla, punanen, kaupast, nään ...
     tapLookup: true, // touch screens: tap a word to look it up

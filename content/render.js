@@ -68,6 +68,8 @@
 .fp-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .fp-word { font-size: 1.45em; font-weight: 650; }
 .fp-ipa { color: var(--muted); font-size: .9em; }
+.fp-freq { align-self: center; font-size: .72em; font-weight: 600; color: var(--fg); background: var(--chip); border: 1px solid var(--border);
+  border-radius: 4px; padding: 1px 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .fp-head .fp-actions { margin-left: auto; display: inline-flex; gap: 4px; align-self: center; }
 .fp-reasons { font-size: .8em; color: var(--muted); margin-top: 2px; }
 .fp-reasons b { color: var(--fg); font-weight: 600; }
@@ -151,6 +153,10 @@
     }).join(' + ');
   }
 
+  // word frequency rank of the dictionary form (Kotus Parole list; 1 = most common)
+  const freqBox = (rank, st) => (rank && (!st || st.showFrequency !== false)
+    ? `<span class="fp-freq" title="Frequency rank ${rank.toLocaleString('en')}: the ${ordinal(rank)} most common Finnish word (counted by dictionary form, Kotus Parole corpus)">frequency: ${rank.toLocaleString('en')}</span>` : '');
+  const ordinal = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
   const reasonsHtml = (reasons) => `<div class="fp-reasons">« ${reasons.map((x) => `<b>${Gr() ? Gr().linkify(x) : esc(x)}</b>`).join(' · ')} »</div>`;
 
   class PopupView {
@@ -214,12 +220,12 @@
       }
 
       for (const g of groups) {
-        const idx = this.items.push({ headword: g.headword, word: g.word, reasons: g.reasons, entries: g.entries, compGloss: g.compGloss }) - 1;
+        const idx = this.items.push({ headword: g.headword, word: g.word, reasons: g.reasons, entries: g.entries, compGloss: g.compGloss, freq: g.freq }) - 1;
         const ipa = g.entries.map((e) => e.ipa).find(Boolean);
         const audio = g.entries.map((e) => e.audio).find(Boolean);
         const src = NICE_SOURCE[g.source] ? ` <span class="fp-tag">${NICE_SOURCE[g.source]}</span>` : '';
         out.push('<div class="fp-entry">');
-        out.push(`<div class="fp-head"><span class="fp-word">${esc(g.word)}</span>${ipa ? `<span class="fp-ipa">${esc(ipa)}</span>` : ''}${src}`
+        out.push(`<div class="fp-head"><span class="fp-word">${esc(g.word)}</span>${ipa ? `<span class="fp-ipa">${esc(ipa)}</span>` : ''}${freqBox(g.freq, st)}${src}`
           + '<span class="fp-actions">'
           + (audio ? `<button class="fp-btn" data-act="audio" data-url="${esc(audio)}" title="Play pronunciation">🔊</button>` : '')
           + (st.anki.enabled ? `<button class="fp-btn fp-anki" data-act="anki" data-i="${idx}" title="Add to Anki">＋</button>` : '')

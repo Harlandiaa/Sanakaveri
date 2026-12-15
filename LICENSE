@@ -33,3 +33,9 @@ SOFTWARE.
    https://creativecommons.org/licenses/by-sa/4.0/
    You may share and adapt it, provided you give attribution and share your changes
    under the same license.
+
+3. The word-frequency ranks in dict/freq.txt were computed by tools/build-freq.js
+   from the word-form frequency list of the Parole corpus, published by
+   Kotimaisten kielten keskus (Institute for the Languages of Finland, Kotus):
+   https://kaino.kotus.fi/sanat/taajuuslista/parole.php
+   The Parole corpus is part of the Language Bank of Finland (Kielipankki).

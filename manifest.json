@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Sanakaveri – Finnish Popup Dictionary",
   "short_name": "Sanakaveri",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Hover Finnish words to see Wiktionary definitions, inflection analysis and compound-word breakdowns, and add them to Anki.",
   "icons": {
     "48": "icons/icon-48.png",
