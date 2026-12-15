@@ -11,7 +11,7 @@ A Yomitan-style popup dictionary built specifically for Finnish:
 - **Clickable grammar.** Every grammar term in the popup (cases, plural, possessive suffixes, clitics, tenses, moods, the passive, infinitives, participles, comparison) opens a side panel explaining what the form is, how it's formed and what it's used for, with examples. A link goes to the full lesson on [uusikielemme.fi](https://uusikielemme.fi/finnish-grammar).
 - **Suffixes explained.** Derived words show what they're formed from, e.g. *liikkumattomuus* = liikkumaton + **-uus**. Click the suffix to see Wiktionary's explanation, with a link to uusikielemme.fi's page on that ending where one exists.
 - **Spoken Finnish (puhekieli).** Casual spoken and texted forms are looked up under their standard word: *mä nään sut* → **minä**, **nähdä** (*näen*), **sinä**; *onks sulla* → **olla**, **sinä**; *punanen*, *kaupast*, *meijän*, *tiiäks*, *mennää*, *kakskyt*. The popup says « spoken Finnish for *kaupasta* », and clicking that opens a short overview of how puhekieli differs from written Finnish. It can be turned off in the settings.
-- **Word frequency.** A **frequency: 268** box next to the word shows how common it is (1 = most common). It's counted by dictionary form: every inflected form in the Kotus [Parole corpus frequency list](https://kaino.kotus.fi/sanat/taajuuslista/parole.php) (17.6 million words) is added to its lemma, so *talo* includes *talossa*, *talot*, *talossani* and so on. Rebuild with `node tools/build-freq.js parole_frek_3.txt`.
+- **Word frequency.** A **frequency: 268** box next to the word shows how common it is (1 = most common). It's counted by dictionary form: every inflected form in the Kotus [Parole corpus frequency list](https://kaino.kotus.fi/sanat/taajuuslista/parole.php) (17.6 million words) is added to its lemma, so *talo* includes *talossa*, *talot*, *talossani* and so on. Rebuild with `node tools/build-freq.js parole_frek_3.txt`. The Kotus list, and so `dict/freq.txt`, is licensed under the [EUPL v1.1](http://ec.europa.eu/idabc/en/document/7774.html) (text in `dict/freq-LICENSE-EUPL-1.1.txt`).
 - **Multi-word expressions**, such as *pidän kiinni* → **pitää kiinni**.
 - **Anki integration** through AnkiConnect: a ＋ button on every result (compounds included), a ✓ for words already in your deck (click it to open them in Anki's browser), configurable field templates, the sentence from the page, cloze fields and Wiktionary audio.
 - **Search page** (Alt+Shift+D) with a reading area where you can paste text and hover it.
@@ -97,7 +97,7 @@ tools/                 build-dict.js (dictionary), build-freq.js (word frequency
 common/compat.js       Firefox/Chrome API compatibility
 offscreen/             Chrome only: plays pronunciation audio
 store/                 store listing texts, reviewer notes, screenshots
-LICENSE, PRIVACY.md    MIT (code) + CC BY-SA 4.0 (dictionary data); privacy policy
+LICENSE, PRIVACY.md    MIT (code) + CC BY-SA 4.0 (dictionary data) + EUPL 1.1 (frequency data); privacy policy
 background/            dictionary loading, deinflector, spoken-Finnish rules, compound splitter, AnkiConnect, message router
 content/               page scanner + popup renderer (closed shadow DOM, so page CSS can't interfere)
 options/               settings page + streaming importer

@@ -39,3 +39,9 @@ SOFTWARE.
    Kotimaisten kielten keskus (Institute for the Languages of Finland, Kotus):
    https://kaino.kotus.fi/sanat/taajuuslista/parole.php
    The Parole corpus is part of the Language Bank of Finland (Kielipankki).
+   The Kotus list is licensed under the European Union Public Licence (EUPL) v1.1
+   (http://ec.europa.eu/idabc/en/document/7774.html). dict/freq.txt is a work
+   derived from it and is likewise distributed under the EUPL v1.1, whose full text
+   is in dict/freq-LICENSE-EUPL-1.1.txt. It is a separate file: the EUPL applies to
+   it only, not to the code (MIT) or the dictionary data (CC BY-SA 4.0). Its source
+   is the Kotus list linked above together with tools/build-freq.js.

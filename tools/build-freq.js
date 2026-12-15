@@ -190,6 +190,8 @@ const lines = [
   '# all inflected forms counted together. Computed by tools/build-freq.js from the word-form',
   '# frequency list of the Parole corpus (17.6 million words of 1990s Finnish), published by',
   '# Kotimaisten kielten keskus (Kotus): https://kaino.kotus.fi/sanat/taajuuslista/parole.php',
+  '# The Kotus list is licensed under the European Union Public Licence (EUPL) v1.1, and so is',
+  '# this file, which is derived from it: see freq-LICENSE-EUPL-1.1.txt in this folder.',
   '# lemma<TAB>rank<TAB>count',
   ...rows.map(([l, c], i) => `${l}\t${i + 1}\t${c}`),
 ];
