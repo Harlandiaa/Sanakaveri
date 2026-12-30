@@ -34,16 +34,24 @@ if (!input) {
 }
 
 // ------------------------------------------------------------- read the Parole list
+const AFFIX_HEADS = [...new Set(fs.readFileSync(path.join(dictDir, 'headwords.txt'), 'utf8').split('\n').filter((h) => h.startsWith('-')))];
+// "-vuotiaana" is an inflected form of the suffix entry "-vuotias": keep the hyphen when some
+// suffix headword shares its stem
+const formIsAffixForm = (f) => AFFIX_HEADS.some((h) => h.length >= 5 && f.startsWith(h.slice(0, Math.max(4, h.length - 2))));
 const raw = fs.readFileSync(input);
 let text = raw.toString('utf8');
 if (text.includes('�')) text = raw.toString('latin1'); // the Kotus files are ISO-8859-1
+const headwordsEarly = new Set(fs.readFileSync(path.join(dictDir, 'headwords.txt'), 'utf8').split('\n').filter(Boolean));
 const counts = new Map(); // form -> count
 let total = 0;
 for (const line of text.split(/\r?\n/)) {
   const m = /^\s*\d+\s+(\d+)\s+(\S+)/.exec(line);
   if (!m) continue;
-  const form = m[2].toLowerCase();
-  if (!/^[\p{L}][\p{L}:'-]*$/u.test(form)) continue; // skip numbers, codes, "_"-joined digit groups
+  let form = m[2].toLowerCase();
+  // "50-vuotias", "3-osainen": count the suffix word ("-vuotias" when that is a headword)
+  const dm = /^[\d_]+-([\p{L}][\p{L}:'-]*)$/u.exec(form);
+  if (dm) form = headwordsEarly.has('-' + dm[1]) || formIsAffixForm('-' + dm[1]) ? '-' + dm[1] : dm[1];
+  if (!/^-?[\p{L}][\p{L}:'-]*$/u.test(form)) continue; // skip numbers, codes, "_"-joined digit groups
   const c = +m[1];
   counts.set(form, (counts.get(form) || 0) + c);
   total += c;
